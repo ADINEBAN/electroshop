@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElectroMart - Shop đồ điện tử</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container nav">
+      <a class="logo" href="#">⚡ ElectroMart</a>
+      <input id="searchInput" class="search" placeholder="Tìm điện thoại, laptop, tai nghe..." />
+      <div class="actions">
+        <button id="loginToggle" class="ghost">Đăng nhập</button>
+        <button id="cartToggle" class="cart-btn">🛒 Giỏ (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <aside class="sidebar card">
+      <h3>Danh mục</h3>
+      <div id="categories"></div>
+      <h3 style="margin-top:16px">Lọc giá</h3>
+      <select id="priceFilter">
+        <option value="all">Tất cả</option>
+        <option value="lt5">< 5 triệu</option>
+        <option value="5to15">5 - 15 triệu</option>
+        <option value="gt15">> 15 triệu</option>
+      </select>
+    </aside>
+
+    <section>
+      <div class="hero card">
+        <h1>Sale đồ điện tử chính hãng</h1>
+        <p>Giao diện full chức năng demo: đăng ký/đăng nhập, giỏ hàng, tìm kiếm, lọc sản phẩm, checkout.</p>
+      </div>
+      <div id="products" class="products"></div>
+    </section>
+  </main>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-box card">
+      <h3 id="authTitle">Đăng nhập</h3>
+      <input id="authName" placeholder="Tên (khi đăng ký)" />
+      <input id="authEmail" placeholder="Email" />
+      <input id="authPass" type="password" placeholder="Mật khẩu" />
+      <div class="row">
+        <button id="doAuth">Xác nhận</button>
+        <button id="switchAuth" class="ghost">Chuyển sang Đăng ký</button>
+      </div>
+      <button id="closeAuth" class="link">Đóng</button>
+    </div>
+  </div>
+
+  <div id="cartPanel" class="drawer hidden">
+    <div class="drawer-box">
+      <h3>Giỏ hàng của bạn</h3>
+      <div id="cartItems"></div>
+      <div class="checkout">
+        <p>Tổng: <strong id="cartTotal">0đ</strong></p>
+        <button id="checkoutBtn">Thanh toán (demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">Made for khầy • thái tử ả rập 👑</footer>
+  <script src="script.js"></script>
+</body>
+</html>
